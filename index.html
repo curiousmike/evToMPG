@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EV Cost &amp; Gas-Equivalent MPG Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>EV Cost &amp; Gas-Equivalent MPG Calculator</h1>
+        <p>
+          Compare your EV charging cost per mile against local gas prices and
+          PG&amp;E rate plans.
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="preset-group">
+          <label class="section-label">PG&amp;E Rate Plan Quick-Select</label>
+          <div class="presets" role="group" aria-label="PG&E Rate Plan Presets">
+            <button type="button" class="preset-btn" data-rate="0.226">
+              <span class="preset-name">EV2-A Off-Peak</span>
+              <span class="preset-val">$0.226/kWh</span>
+            </button>
+            <button type="button" class="preset-btn active" data-rate="0.32561">
+              <span class="preset-name">E-1 Tier 1</span>
+              <span class="preset-val">$0.32561/kWh</span>
+            </button>
+            <button type="button" class="preset-btn" data-rate="0.40702">
+              <span class="preset-name">E-1 Tier 2</span>
+              <span class="preset-val">$0.40702/kWh</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-inputs">
+          <div class="input-group">
+            <label for="evEfficiency">EV Efficiency (miles / kWh)</label>
+            <input
+              type="number"
+              id="evEfficiency"
+              value="3.0"
+              min="0.1"
+              step="0.1"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="electricityRate">Electricity Cost ($ / kWh)</label>
+            <input
+              type="number"
+              id="electricityRate"
+              value="0.32561"
+              min="0"
+              step="0.1"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="gasPrice">Gas Price ($ / gallon)</label>
+            <input
+              type="number"
+              id="gasPrice"
+              value="5.31"
+              min="0"
+              step="0.01"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="monthlyMiles">Monthly Driving (miles)</label>
+            <input
+              type="number"
+              id="monthlyMiles"
+              value="500"
+              min="0"
+              step="10"
+            />
+          </div>
+
+          <div class="input-group">
+            <label for="gasMpg">Comparison Gas Car (MPG)</label>
+            <input type="number" id="gasMpg" value="28" min="1" step="1" />
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label class="switch" for="chargingLossToggle">
+            <input type="checkbox" id="chargingLossToggle" />
+            <span class="slider"></span>
+          </label>
+          <div class="toggle-text">
+            <label for="chargingLossToggle"
+              >Include 10% wall-to-wheel charging loss</label
+            >
+            <small
+              >Accounts for energy lost as heat between the outlet and EV
+              battery (multiplies efficiency by 0.90).</small
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="results-grid" aria-live="polite">
+        <div class="result-card highlight">
+          <span class="result-label">Gas-Equivalent MPG</span>
+          <strong class="result-value" id="equivMpg">48.9 MPG</strong>
+          <span class="result-sub" id="effectiveEffSub"
+            >Effective: 3.00 mi/kWh</span
+          >
+        </div>
+
+        <div class="result-card">
+          <span class="result-label">EV Cost per Mile</span>
+          <strong class="result-value" id="costPerMile">$0.109</strong>
+          <span class="result-sub" id="gasCostPerMileSub"
+            >Gas car: $0.190/mi</span
+          >
+        </div>
+
+        <div class="result-card savings" id="savingsCard">
+          <span class="result-label">Est. Monthly Fuel Savings</span>
+          <strong class="result-value" id="monthlySavings">+$40.55</strong>
+          <span class="result-sub" id="monthlyBreakdownSub"
+            >EV: $54.27/mo vs. Gas: $94.82/mo</span
+          >
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
